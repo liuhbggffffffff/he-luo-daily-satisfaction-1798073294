@@ -128,7 +128,8 @@ const musicLibraryToggle = document.querySelector("#musicLibraryToggle");
 const musicMenu = document.querySelector("#musicMenu");
 const localMusicList = document.querySelector("#localMusicList");
 const bundledMusicTracks = [
-  { name: "今天你要嫁给我 - 蔡依林", url: "assets/today-marry-me.mp3", bundled: true }
+  { name: "今天你要嫁给我 - 蔡依林", url: "assets/today-marry-me.mp3", bundled: true },
+  { name: "最好的我", url: "assets/the-best-of-me.mp3", bundled: true }
 ];
 let musicQueue = [...bundledMusicTracks];
 let currentTrackIndex = -1;
