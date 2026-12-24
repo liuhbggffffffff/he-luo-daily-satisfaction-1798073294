@@ -560,25 +560,66 @@ document.querySelector("#closeToast").addEventListener("click", () => {
   toast.classList.remove("show");
 });
 
-function revealSurprise() {
-  const score = Number(satisfactionRange.value);
-  let egg;
-  if (score < 60) {
-    egg = comfortEggs[comfortIndex];
-    comfortIndex = (comfortIndex + 1) % comfortEggs.length;
-  } else {
-    egg = surpriseEggs[surpriseIndex];
-  }
-  showToast(egg.message, 7000);
-  launchEggEffect(egg.mode);
-  if (score >= 60) {
-    surpriseIndex = (surpriseIndex + 1) % surpriseEggs.length;
-    document.querySelector("#surpriseLabel").textContent = surpriseEggs[surpriseIndex].label;
-  } else {
-    document.querySelector("#surpriseLabel").textContent = comfortEggs[comfortIndex].label;
-  }
+/* ===== 抽奖转盘彩蛋 ===== */
+const wheelMask = document.querySelector("#wheelMask");
+const wheel = document.querySelector("#wheel");
+const hub = document.querySelector("#hub");
+const wheelResult = document.querySelector("#wheelResult");
+const againBtn = document.querySelector("#againBtn");
+const wheelClose = document.querySelector("#wheelClose");
+const wheelPrizes = [
+  { emoji: "🧋", name: "奶茶" },
+  { emoji: "🍰", name: "小蛋糕" },
+  { emoji: "🍿", name: "小零食" },
+  { emoji: "🌹", name: "玫瑰花" },
+  { emoji: "🧸", name: "小玩偶" },
+  { emoji: "🎁", name: "盲盒" }
+];
+const WHEEL_SEG = 360 / wheelPrizes.length;
+
+wheelPrizes.forEach((prize, i) => {
+  const slice = document.createElement("div");
+  slice.className = "slice";
+  slice.style.transform = `rotate(${i * WHEEL_SEG}deg)`;
+  slice.innerHTML = `<div class="tag"><span class="emoji">${prize.emoji}</span><span class="name">${prize.name}</span></div>`;
+  wheel.appendChild(slice);
+});
+
+let wheelRotation = 0;
+let wheelSpinning = false;
+
+function openWheel() { wheelMask.hidden = false; }
+function closeWheel() { wheelMask.hidden = true; }
+
+function spinWheel() {
+  if (wheelSpinning) return;
+  wheelSpinning = true;
+  hub.disabled = true;
+  againBtn.hidden = true;
+  wheelResult.textContent = "转盘转动中…";
+
+  const idx = Math.floor(Math.random() * wheelPrizes.length);
+  wheelRotation += 360 * 5 + (360 - (idx * WHEEL_SEG + WHEEL_SEG / 2));
+  wheel.style.transform = `rotate(${wheelRotation}deg)`;
+
+  setTimeout(() => {
+    wheelSpinning = false;
+    hub.disabled = false;
+    const win = wheelPrizes[idx];
+    wheelResult.textContent = `恭喜你抽到 ${win.emoji} ${win.name}！`;
+    againBtn.hidden = false;
+    launchEggEffect("confetti");
+  }, 6200);
 }
 
+hub.addEventListener("click", spinWheel);
+againBtn.addEventListener("click", spinWheel);
+wheelClose.addEventListener("click", closeWheel);
+wheelMask.addEventListener("click", (event) => {
+  if (event.target === wheelMask) closeWheel();
+});
+
+function revealSurprise() { openWheel(); }
 surpriseButton.addEventListener("click", revealSurprise);
 surpriseMetricButton.addEventListener("click", revealSurprise);
 
