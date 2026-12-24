@@ -136,7 +136,8 @@ const bundledMusicTracks = [
   { id: "marry-you", name: "今天你要嫁给我 - 蔡依林/陶喆", url: "assets/marry-you.mp3", bundled: true },
   { id: "mai-en-li", name: "麦恩莉 - 方大同", url: "assets/mai-en-li.mp3", bundled: true },
   { id: "love-me-or-him", name: "爱我还是他 - 陶喆", url: "assets/love-me-or-him.mp3", bundled: true },
-  { id: "love-song", name: "Love Song - 方大同", url: "assets/love-song.mp3", bundled: true }
+  { id: "love-song", name: "Love Song - 方大同", url: "assets/love-song.mp3", bundled: true },
+  { id: "alive-blue", name: "Alive Blue", url: "assets/alive-blue.mp3", bundled: true }
 ];
 let uploadedMusicTracks = [];
 let musicQueue = [];
