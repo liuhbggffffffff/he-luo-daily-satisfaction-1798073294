@@ -7,9 +7,34 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght:wght@500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=3" />
   </head>
   <body>
+    <div class="welcome-splash" id="welcomeSplash" aria-label="开场欢迎">
+      <div class="ws-screen ws-loader" id="wsLoader">
+        <div class="ws-count"><strong id="wsCount">0</strong><span>/100</span></div>
+        <p class="ws-tip">正在为你准备今天的小心情…</p>
+        <div class="ws-bar"><i id="wsBar"></i></div>
+      </div>
+      <div class="ws-screen ws-welcome" id="wsWelcome" hidden>
+        <span class="ws-deco" style="top:26px;left:26px">✦</span>
+        <span class="ws-deco" style="top:38px;right:30px;animation-delay:.3s">♥</span>
+        <span class="ws-deco" style="bottom:30px;left:34px;animation-delay:.6s">♡</span>
+        <span class="ws-deco" style="bottom:24px;right:28px;animation-delay:.9s">✦</span>
+        <p class="ws-eyebrow">DAILY WELCOME</p>
+        <h2 class="ws-title">何女士 辛苦了，<em>今天过得开心吗？</em></h2>
+        <div class="ws-animals">
+          <div class="ws-animal pink"><span class="ws-face">🐶</span><span>小狗</span></div>
+          <div class="ws-animal blue"><span class="ws-face">🐱</span><span>小猫</span></div>
+          <div class="ws-animal yellow"><span class="ws-face">🐰</span><span>小兔</span></div>
+          <div class="ws-animal pink"><span class="ws-face">🐷</span><span>小猪</span></div>
+          <div class="ws-animal blue"><span class="ws-face">🦊</span><span>狐狸</span></div>
+          <div class="ws-animal yellow"><span class="ws-face">🐻</span><span>小熊</span></div>
+          <div class="ws-animal pink"><span class="ws-face">🐸</span><span>青蛙</span></div>
+          <div class="ws-animal blue"><span class="ws-face">🐹</span><span>仓鼠</span></div>
+        </div>
+      </div>
+    </div>
     <div class="grain"></div>
     <main class="page-shell">
       <nav class="topbar" aria-label="页面导航">
@@ -227,6 +252,6 @@
       }
     </script>
     <script src="shared-config.js?v=2"></script>
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
   </body>
 </html>
