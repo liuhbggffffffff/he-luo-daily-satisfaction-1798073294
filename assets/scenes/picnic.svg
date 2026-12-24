@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" role="img" aria-labelledby="title description">
+  <title id="title">公园里的野餐时光</title>
+  <desc id="description">一对年轻情侣坐在树荫下分享野餐和水果。</desc>
+  <rect width="1120" height="720" fill="#e4eee3"/>
+  <circle cx="929" cy="112" r="57" fill="#f1c979"/>
+  <path d="M0 421c151-87 281-78 402 0 143-89 302-80 449 0 97-49 190-48 269-10v309H0z" fill="#91b28a"/>
+  <path d="M85 386c36-132 145-199 258-151 92-105 218-68 250 32 103-45 207 8 194 117-164 44-540 42-702 2z" fill="#78a579"/>
+  <path d="M222 332v146m178-176v178m189-157v154" stroke="#8b644c" stroke-width="22" stroke-linecap="round"/>
+  <path d="M179 543l350-75 410 99-360 84z" fill="#fff3e5"/>
+  <path d="M266 524l-22 96m147-126-11 164m160-194 14 190m149-161 31 133" stroke="#e99a8a" stroke-width="10" opacity=".72"/>
+  <ellipse cx="566" cy="659" rx="355" ry="23" fill="#516b4f" opacity=".16"/>
+
+  <!-- Woman, seated naturally with her back and shirt connected. -->
+  <path d="M366 267c-9-63 13-111 64-116 57-6 85 34 74 99l-9 97c-20 17-41 18-60 8-24 11-50 7-69-7z" fill="#493943"/>
+  <path d="M372 252c0-38 21-61 52-61s52 23 52 61c0 38-21 67-52 67s-52-29-52-67z" fill="#f0bd9e"/>
+  <path d="M373 248c3-53 24-82 62-85 40-3 64 23 63 70-22-4-40-18-53-40-15 27-37 46-72 55z" fill="#493943"/>
+  <path d="M402 302v49c0 10 10 18 22 18s22-8 22-18v-49" fill="#f0bd9e"/>
+  <path d="M338 513l16-119c4-28 25-43 57-46l25 1c34 3 55 21 59 50l11 118z" fill="#d9786e"/>
+  <path d="M386 356c8 14 18 21 31 21s24-7 31-21" fill="none" stroke="#f7d3bd" stroke-width="6" stroke-linecap="round"/>
+  <path d="M356 402c-19 20-34 40-45 63m123-62c21 20 39 38 61 48" fill="none" stroke="#f0bd9e" stroke-width="21" stroke-linecap="round"/>
+  <path d="M356 402c-10 12-18 23-25 34m103-33c9 9 18 17 28 24" fill="none" stroke="#d9786e" stroke-width="28" stroke-linecap="round"/>
+  <path d="M387 246q7-6 14 0m25 0q7-6 14 0" fill="none" stroke="#493943" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="394" cy="257" rx="4" ry="5" fill="#493943"/><ellipse cx="433" cy="257" rx="4" ry="5" fill="#493943"/>
+  <path d="M414 261l-5 15 8 2m-16 15c7 7 16 7 23 0" fill="none" stroke="#a96560" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="382" cy="281" r="6" fill="#e99589" opacity=".58"/><circle cx="441" cy="281" r="6" fill="#e99589" opacity=".58"/>
+
+  <!-- Man -->
+  <path d="M567 263c-7-61 14-106 63-111 54-5 80 33 71 96l-8 94c-19 16-39 17-57 7-23 10-48 7-67-7z" fill="#393541"/>
+  <path d="M572 249c0-37 21-59 51-59s51 22 51 59c0 37-21 65-51 65s-51-28-51-65z" fill="#e8b28e"/>
+  <path d="M573 245c3-51 24-79 61-82 39-3 61 22 61 67-22-3-40-17-54-38-14 27-35 45-68 53z" fill="#393541"/>
+  <path d="M600 298v49c0 10 10 17 22 17s22-7 22-17v-49" fill="#e8b28e"/>
+  <path d="M541 512l15-118c4-27 25-43 55-46l24 1c33 3 54 21 58 50l11 117z" fill="#68829a"/>
+  <path d="M588 353c7 14 18 21 30 21s23-7 30-21" fill="none" stroke="#dce8ee" stroke-width="6" stroke-linecap="round"/>
+  <path d="M558 401c-18 18-32 36-45 58m127-59c17 19 32 34 54 45" fill="none" stroke="#e8b28e" stroke-width="21" stroke-linecap="round"/>
+  <path d="M558 401c-10 11-18 22-25 33m107-34c8 9 17 17 27 25" fill="none" stroke="#68829a" stroke-width="28" stroke-linecap="round"/>
+  <path d="M587 243q7-6 14 0m24 0q7-6 14 0" fill="none" stroke="#393541" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="594" cy="254" rx="4" ry="5" fill="#393541"/><ellipse cx="632" cy="254" rx="4" ry="5" fill="#393541"/>
+  <path d="M613 258l-5 15 8 2m-16 15c7 7 16 7 23 0" fill="none" stroke="#9e6057" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M582 203c10-14 23-20 38-22" fill="none" stroke="#70606a" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+  <circle cx="582" cy="278" r="6" fill="#e58e80" opacity=".5"/><circle cx="641" cy="278" r="6" fill="#e58e80" opacity=".5"/>
+
+  <path d="M202 540l344-72 382 90-349 78z" fill="#fff3e5"/>
+  <path d="M287 522l-22 98m148-125-11 161m160-190 14 188m148-159 34 134" stroke="#e99a8a" stroke-width="10" opacity=".72"/>
+  <path d="M755 489h104l-8 82h-88z" fill="#bb8964"/>
+  <path d="M773 489c3-43 64-43 68 0" fill="none" stroke="#94684e" stroke-width="7"/>
+  <path d="M455 524c8-26 22-26 29 0m15 0c6-29 21-29 27 0" fill="none" stroke="#76976a" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="476" cy="515" r="15" fill="#e98072"/><circle cx="518" cy="522" r="14" fill="#f2c56e"/>
+</svg>

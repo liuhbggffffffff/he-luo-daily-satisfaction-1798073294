@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>今日满意度报告 · 何女士 × 罗先生</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght:wght@500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <main class="page-shell">
+      <nav class="topbar" aria-label="页面导航">
+        <a class="brand" href="#" aria-label="今日报告首页">
+          <span class="brand-mark">H<span>×</span>L</span>
+          <span class="brand-text">今日观察报告</span>
+        </a>
+        <button class="date-pill" type="button" id="dateButton" aria-label="切换日期">
+          <span class="pulse-dot"></span>
+          <span id="dateText">今日</span>
+        </button>
+        <div class="music-control">
+          <button class="music-button" id="musicButton" type="button" aria-label="播放背景音乐">▶</button>
+          <label class="music-upload" for="musicFile" title="添加多首本地歌曲">♪</label>
+          <input id="musicFile" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple hidden />
+          <div class="music-library">
+            <button class="music-library-toggle" id="musicLibraryToggle" type="button" aria-expanded="false">方大同歌单⌄</button>
+            <div class="music-menu" id="musicMenu" hidden>
+              <p>我的本地歌单</p>
+              <div id="localMusicList" class="local-music-list"><span>点左侧 ♪ 添加歌曲</span></div>
+              <div class="music-menu-divider"></div>
+              <p>点击歌曲前往网易云音乐</p>
+              <a href="https://music.163.com/#/search/m/?s=Love%20Song&type=1" target="_blank" rel="noopener noreferrer">Love Song <span>↗</span></a>
+              <a href="https://music.163.com/#/search/m/?s=%E7%89%B9%E5%88%AB%E7%9A%84%E4%BA%BA&type=1" target="_blank" rel="noopener noreferrer">特别的人 <span>↗</span></a>
+              <a href="https://music.163.com/#/search/m/?s=%E7%88%B1%E7%88%B1%E7%88%B1&type=1" target="_blank" rel="noopener noreferrer">爱爱爱 <span>↗</span></a>
+              <a href="https://music.163.com/#/search/m/?s=%E9%BA%A6%E6%81%A9%E8%8E%89&type=1" target="_blank" rel="noopener noreferrer">麦恩莉 <span>↗</span></a>
+              <a href="https://music.163.com/#/search/m/?s=%E7%88%B1%E6%88%91%E8%BF%98%E6%98%AF%E4%BB%96&type=1" target="_blank" rel="noopener noreferrer">爱我还是他 <span>↗</span></a>
+              <a href="https://music.163.com/#/search/m/?s=%E4%BB%8A%E5%A4%A9%E4%BD%A0%E8%A6%81%E5%AB%81%E7%BB%99%E6%88%91&type=1" target="_blank" rel="noopener noreferrer">今天你要嫁给我 <span>↗</span></a>
+              <a href="https://music.163.com/#/search/m/?s=%E5%B0%8F%E9%95%87%E5%A7%91%E5%A8%98&type=1" target="_blank" rel="noopener noreferrer">小镇姑娘 <span>↗</span></a>
+            </div>
+          </div>
+          <audio id="bgMusic" loop></audio>
+        </div>
+      </nav>
+      <div class="shared-mode-notice" id="sharedModeNotice" hidden>
+        当前为本机模式，记录只保存在这台设备。配置共享数据库后，双方才能同步查看。
+      </div>
+      <div class="account-chip" id="accountChip" hidden>
+        <span id="accountEmail"></span>
+        <button id="signOutButton" type="button">退出登录</button>
+      </div>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">DAILY SATISFACTION REPORT · 001</p>
+          <h1>何女士今天对<br /><em>罗先生满意吗？</em></h1>
+          <p class="subtitle">经过一整天的细致观察、认真分析与少量任性推理。</p>
+
+          <div class="verdict-card">
+            <div class="score-ring" aria-label="满意度 96 分">
+              <svg viewBox="0 0 120 120" role="img" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+                <circle class="ring-value" cx="60" cy="60" r="52"></circle>
+              </svg>
+              <div class="score">
+                <strong id="scoreValue">96</strong>
+                <span>/100</span>
+              </div>
+            </div>
+            <div class="verdict-copy">
+              <p>今日结论</p>
+              <h2 id="verdictTitle">超级满意</h2>
+              <div class="rating-row" id="ratingRow" aria-label="五颗星好评">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="primary-button" id="surpriseButton" type="button">
+              <span id="surpriseLabel">拆开今日彩蛋</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <button class="little-pig-button" id="littlePigButton" type="button" aria-label="点击小猪出气，不会改变满意度" title="点小猪出气（满意度不变）" hidden>
+              <span class="little-pig-label">小猪</span>
+              <svg class="little-pig-art" viewBox="0 0 100 82" aria-hidden="true">
+                <path class="pig-tail" d="M77 47c15-11 22 3 12 9-6 4-11-2-7-5" />
+                <path class="pig-ear" d="M29 31 21 16c-2-5 2-8 7-5l14 12M62 25 74 13c4-4 9-1 7 4l-6 18" />
+                <ellipse class="pig-body" cx="51" cy="48" rx="31" ry="23" />
+                <path class="pig-leg" d="M33 63v8m34-8v8" />
+                <ellipse class="pig-snout" cx="73" cy="47" rx="13" ry="10" />
+                <circle class="pig-eye" cx="58" cy="38" r="2" />
+                <circle class="pig-nostril" cx="70" cy="46" r="1.7" />
+                <circle class="pig-nostril" cx="77" cy="46" r="1.7" />
+                <circle class="pig-cheek" cx="61" cy="48" r="4" />
+              </svg>
+              <span class="little-pig-caption" id="littlePigCaption">点我出气</span>
+              <span class="pig-puff-layer" id="pigPuffLayer" aria-hidden="true"></span>
+            </button>
+            <button class="little-dog-button" id="littleDogButton" type="button" aria-label="点击小狗领取不同的彩蛋" title="点小狗领取彩蛋" hidden>
+              <span class="little-dog-label">小狗</span>
+              <img class="little-dog-image" src="assets/references/little-dog.png" alt="" aria-hidden="true" />
+              <span class="little-dog-caption" id="littleDogCaption">点我拆彩蛋</span>
+              <span class="dog-sparkle-layer" id="dogSparkleLayer" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="portrait-card" aria-label="今日两位主角">
+          <div class="portrait-top">
+            <span>H</span>
+            <div class="heart-line"><i></i><b>♥</b><i></i></div>
+            <span>L</span>
+          </div>
+          <div class="portrait-art">
+            <img src="assets/references/female-reference.jpg" alt="何女士的动漫角色形象" />
+            <span class="portrait-heart" aria-hidden="true">♥</span>
+            <img src="assets/references/male-reference.jpg" alt="罗先生的动漫角色形象" />
+          </div>
+          <p class="portrait-caption">何女士 & 罗先生 <span class="caption-separator">·</span> <span id="sceneCaption">今天的相处时光</span></p>
+        </div>
+      </section>
+
+      <section class="details" id="details">
+        <div class="section-heading">
+          <p>01 / 今日观察</p>
+          <h2>满意度来自这些瞬间</h2>
+        </div>
+
+        <article class="record-card">
+          <div class="record-head">
+            <div>
+              <p>每日记录</p>
+              <h2>何女士今天对罗先生，满意几分？</h2>
+            </div>
+            <label class="date-field">
+              日期
+              <input id="recordDate" type="date" />
+            </label>
+          </div>
+
+          <div class="record-body">
+            <div class="score-editor">
+              <div class="score-number"><strong id="editableScore">70</strong><span>%</span></div>
+              <input id="satisfactionRange" type="range" min="0" max="100" value="70" aria-label="今日满意度" />
+              <div class="range-labels"><span>不满意</span><span>一般</span><span>很满意</span></div>
+            </div>
+            <label class="reason-editor">
+              <span>今天为什么满意 / 不满意？</span>
+              <textarea id="satisfactionReason" maxlength="300" placeholder="写下今天的一个瞬间、一句话或一个小原因..."></textarea>
+              <small><span id="reasonCount">0</span>/300</small>
+            </label>
+          </div>
+          <button class="save-button" id="saveRecord" type="button">保存今日记录 <span>✓</span></button>
+        </article>
+
+        <div class="metric-grid">
+          <article class="metric-card">
+            <div class="metric-icon">✦</div>
+            <div>
+              <p>今日可靠度</p>
+              <strong>98<span>%</span></strong>
+            </div>
+            <div class="mini-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <button class="metric-card metric-card-action" id="surpriseMetricButton" type="button" aria-label="打开今日惊喜">
+            <span class="metric-icon" aria-hidden="true">☺</span>
+            <span class="metric-copy">
+              <span class="metric-card-label">逗笑指数</span>
+              <strong>惊喜满分</strong>
+              <span class="metric-hint">点击领取小彩蛋</span>
+            </span>
+            <span class="smile-face" aria-hidden="true">⌣</span>
+          </button>
+          <div class="heartbeat-metric">
+            <button class="metric-card metric-card-action" id="heartbeatMetricButton" type="button" aria-label="点击心动，今日满意度增加1分">
+              <span class="metric-icon" aria-hidden="true">♥</span>
+              <span class="metric-copy">
+                <span class="metric-card-label">心动次数</span>
+                <strong><span class="heartbeat-count" id="heartbeatCount" aria-hidden="true">0</span></strong>
+                <span class="metric-hint">点一下，满意度 +1</span>
+              </span>
+              <span class="heartbeat" aria-hidden="true">♥</span>
+              <span class="heart-burst-layer" id="heartBurstLayer" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <article class="insight-card">
+          <div class="insight-label">今日小结</div>
+          <blockquote id="insightText">罗先生今天不仅靠谱，还特别会制造快乐。何女士表示：继续保持，并可考虑获得今日最佳陪伴奖。</blockquote>
+          <button class="icon-button" id="refreshButton" type="button" aria-label="换一句今日小结">↻</button>
+        </article>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span>今日惊喜已送达：何女士专属的开心一下！</span>
+      <button type="button" id="closeToast" aria-label="关闭提示">×</button>
+    </div>
+
+    <dialog class="heart-clear-dialog" id="clearHeartbeatsDialog" aria-labelledby="clearHeartbeatsTitle">
+      <h2 id="clearHeartbeatsTitle">清空心动次数？</h2>
+      <p>只清空当前选中日期的次数，满意度分数不会改变。</p>
+      <div class="heart-clear-actions">
+        <button class="heart-clear-cancel" id="cancelClearHeartbeats" type="button">取消</button>
+        <button class="heart-clear-confirm" id="confirmClearHeartbeats" type="button">确认清空</button>
+      </div>
+    </dialog>
+
+    <div class="auth-gate" id="authGate" hidden>
+      <section class="auth-card" aria-labelledby="authTitle">
+        <div class="auth-mark">H<span>×</span>L</div>
+        <p class="eyebrow">PRIVATE SPACE · JUST FOR TWO</p>
+        <h1 id="authTitle">只属于你们两个人</h1>
+        <p>输入已受邀的邮箱，我们会发送一次性登录链接。登录后，双方可以查看同一份每日记录。</p>
+        <form id="loginForm">
+          <label for="loginEmail">受邀邮箱</label>
+          <input id="loginEmail" type="email" autocomplete="email" required placeholder="name@example.com" />
+          <button type="submit" id="loginButton">发送登录链接</button>
+        </form>
+        <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="shared-config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
