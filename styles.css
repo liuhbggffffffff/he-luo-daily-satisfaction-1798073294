@@ -1172,6 +1172,7 @@ h1 em::after {
   box-shadow: 0 14px 34px rgba(31, 41, 64, .22);
   transition: transform 6s cubic-bezier(.15, .9, .25, 1);
 }
+.wheel, .wheel-pointer, .wheel .slice, .wheel .tag { pointer-events: none; }
 .wheel .slice { position: absolute; inset: 0; }
 .wheel .tag {
   position: absolute;
