@@ -644,7 +644,7 @@ h1 em::after {
 }
 
 .record-head p { margin: 0 0 4px; color: var(--coral); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
-.record-head h2 { margin: 0; font-family: "Noto Serif SC", serif; font-size: 25px; }
+.record-head h2 { margin: 0; font-family: "Noto Serif SC", serif; font-size: 30px; line-height: 1.35; overflow-wrap: break-word; }
 .date-field { display: grid; gap: 6px; color: var(--muted); font-size: 11px; font-weight: 800; }
 .date-field input {
   height: 42px;
@@ -674,8 +674,8 @@ h1 em::after {
 }
 
 .score-number { display: flex; align-items: baseline; justify-content: center; margin-bottom: 12px; }
-.score-number strong { font-family: "Noto Serif SC", serif; font-size: 52px; line-height: 1; }
-.score-number span { margin-left: 3px; color: var(--coral); font-size: 16px; font-weight: 800; }
+.score-number strong { font-family: "Noto Serif SC", serif; font-size: 60px; line-height: 1; }
+.score-number span { margin-left: 3px; color: var(--coral); font-size: 18px; font-weight: 800; }
 
 #satisfactionRange {
   width: 100%;
@@ -1042,7 +1042,7 @@ h1 em::after {
   .icon-button { right: 14px; top: 18px; }
   .record-card { padding: 18px; }
   .record-head { align-items: flex-start; }
-  .record-head h2 { font-size: 20px; line-height: 1.4; }
+  .record-head h2 { font-size: 23px; line-height: 1.4; }
   .record-body { grid-template-columns: 1fr; gap: 12px; }
   .score-editor { min-height: 130px; }
   .reason-editor { min-height: 160px; }
@@ -1125,10 +1125,9 @@ h1 em::after {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(31, 41, 64, .30);
+  background: rgba(31, 41, 64, .42);
   display: grid;
   place-items: center;
-  backdrop-filter: blur(2px);
 }
 .wheel-mask[hidden] { display: none; }
 .wheel-dialog {
@@ -1171,6 +1170,9 @@ h1 em::after {
   border: 10px solid #fff;
   box-shadow: 0 14px 34px rgba(31, 41, 64, .22);
   transition: transform 6s cubic-bezier(.15, .9, .25, 1);
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+  will-change: transform;
 }
 .wheel, .wheel-pointer, .wheel .slice, .wheel .tag { pointer-events: none; }
 .wheel .slice { position: absolute; inset: 0; }
@@ -1183,23 +1185,23 @@ h1 em::after {
 }
 .wheel .tag .emoji { font-size: 30px; display: block; margin-bottom: 6px; }
 .wheel .tag .name { font-size: 15px; font-weight: 700; color: var(--ink); }
-.wheel .hub {
+.wheel-wrap .hub {
   position: absolute;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  width: 92px; height: 92px;
+  width: 100px; height: 100px;
   border-radius: 50%;
   border: 4px solid #fff;
   background: var(--ink);
   color: #fff;
-  font: 700 16px "Nunito", "Microsoft YaHei", sans-serif;
+  font: 700 17px "Nunito", "Microsoft YaHei", sans-serif;
   display: grid;
   place-items: center;
   cursor: pointer;
-  z-index: 4;
+  z-index: 6;
   box-shadow: 0 8px 20px rgba(31, 41, 64, .3);
 }
-.wheel .hub:disabled { opacity: .7; cursor: default; }
+.wheel-wrap .hub:disabled { opacity: .7; cursor: default; }
 .wheel-result { margin-top: 18px; min-height: 30px; font-size: 17px; font-weight: 700; color: var(--coral); }
 .wheel-close {
   position: absolute;
@@ -1224,5 +1226,5 @@ h1 em::after {
   .wheel-wrap { width: 300px; height: 300px; }
   .wheel .tag .emoji { font-size: 24px; }
   .wheel .tag .name { font-size: 13px; }
-  .wheel .hub { width: 76px; height: 76px; font-size: 14px; }
+  .wheel-wrap .hub { width: 84px; height: 84px; font-size: 15px; }
 }
