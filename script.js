@@ -127,11 +127,9 @@ const musicFile = document.querySelector("#musicFile");
 const musicLibraryToggle = document.querySelector("#musicLibraryToggle");
 const musicMenu = document.querySelector("#musicMenu");
 const localMusicList = document.querySelector("#localMusicList");
-const bundledMusicTracks = isLocalPreview ? [
-  { name: "特别的人 - 方大同", url: "assets/special-person.mp3", bundled: true },
-  { name: "Love Song - 方大同", url: "assets/love-song.mp3", bundled: true },
-  { name: "麦恩莉 - 方大同", url: "assets/mai-en-li.mp3", bundled: true }
-] : [];
+const bundledMusicTracks = [
+  { name: "今天你要嫁给我 - 蔡依林", url: "assets/today-marry-me.mp3", bundled: true }
+];
 let musicQueue = [...bundledMusicTracks];
 let currentTrackIndex = -1;
 
