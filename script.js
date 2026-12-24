@@ -34,6 +34,8 @@ let sharedUser = null;
 let recordsChannel = null;
 let activatingUserId = null;
 let recordLoadSequence = 0;
+let lastSavedAt = null;
+const EDITABLE_FIELDS = [satisfactionReason, satisfactionRange];
 const dailyScenes = [
   { caption: "今天的相处时光" },
   { caption: "一起分享平凡日常" },
@@ -225,15 +227,17 @@ function saveRecordData(date, score, reason, heartbeats = activeHeartbeatCount) 
   const save = recordSaveQueue.then(async () => {
     if (sharedClient) {
       if (!sharedUser) throw new Error("请先使用受邀邮箱登录。");
+      const savedAt = new Date().toISOString();
       const { error } = await sharedClient.from("satisfaction_records").upsert({
         record_date: date,
         score,
         reason,
         heartbeats,
         updated_by: sharedUser.id,
-        updated_at: new Date().toISOString()
+        updated_at: savedAt
       }, { onConflict: "record_date" });
       if (error) throw new Error(`保存共享记录失败：${error.message}`);
+      lastSavedAt = savedAt;
       return;
     }
 
@@ -305,7 +309,7 @@ async function loadRecord(date) {
     if (!sharedUser) return;
     const { data, error } = await sharedClient
       .from("satisfaction_records")
-      .select("score, reason, heartbeats")
+      .select("score, reason, heartbeats, updated_at")
       .eq("record_date", date)
       .maybeSingle();
     if (error) {
@@ -318,8 +322,11 @@ async function loadRecord(date) {
   }
   if (loadSequence !== recordLoadSequence || date !== recordDate.value) return;
   const score = record ? Number(record.score) : 70;
+  // 他人正在输入时，不被实时回包打断：焦点落在可编辑控件上则只更新分数/心动数，保留当前文案
+  const editorFocused = EDITABLE_FIELDS.some((field) => field && document.activeElement === field);
+  if (!editorFocused) satisfactionReason.value = record?.reason || "";
+  else satisfactionReason.dataset.remoteReason = record?.reason || "";
   satisfactionRange.value = score;
-  satisfactionReason.value = record?.reason || "";
   const savedHeartbeats = Number(record?.heartbeats ?? getHeartbeatCounts()[date] ?? 0);
   activeHeartbeatCount = Number.isSafeInteger(savedHeartbeats) && savedHeartbeats > 0 ? savedHeartbeats : 0;
   heartbeatCount.textContent = String(activeHeartbeatCount);
@@ -335,6 +342,15 @@ satisfactionRange.addEventListener("input", () => {
 
 satisfactionReason.addEventListener("input", () => {
   reasonCount.textContent = satisfactionReason.value.length;
+});
+
+satisfactionReason.addEventListener("blur", () => {
+  // 失焦后若云端有他人更新的文案，拉取最新版本覆盖本地草稿
+  if (sharedClient && sharedUser && satisfactionReason.dataset.remoteReason !== undefined) {
+    satisfactionReason.value = satisfactionReason.dataset.remoteReason;
+    reasonCount.textContent = satisfactionReason.value.length;
+    delete satisfactionReason.dataset.remoteReason;
+  }
 });
 
 recordDate.addEventListener("change", () => {
@@ -364,6 +380,7 @@ document.querySelector("#signOutButton").addEventListener("click", async () => {
   if (!sharedClient) return;
   const { error } = await sharedClient.auth.signOut();
   if (error) showToast(`退出登录失败：${error.message}`);
+  else unsubscribeRecords();
 });
 
 async function activateSharedSession(user) {
@@ -386,7 +403,24 @@ async function activateSharedSession(user) {
   accountEmail.textContent = user.email || "已登录";
   await loadRecord(recordDate.value);
 
-  if (recordsChannel) await sharedClient.removeChannel(recordsChannel);
+  await subscribeRecords();
+}
+
+async function unsubscribeRecords() {
+  if (recordsChannel) {
+    try {
+      await sharedClient.removeChannel(recordsChannel);
+    } catch {
+      /* 断开时忽略异常 */
+    }
+    recordsChannel = null;
+  }
+}
+
+async function subscribeRecords() {
+  if (!sharedClient) return;
+  await unsubscribeRecords();
+
   recordsChannel = sharedClient
     .channel("shared-satisfaction-records")
     .on("postgres_changes", {
@@ -395,9 +429,22 @@ async function activateSharedSession(user) {
       table: "satisfaction_records"
     }, (payload) => {
       const changedDate = payload.new?.record_date || payload.old?.record_date;
-      if (changedDate === recordDate.value) loadRecord(recordDate.value);
+      if (changedDate !== recordDate.value) return;
+      // 忽略自己刚写入后回传的镜像事件，避免一次保存触发多余刷新
+      if (lastSavedAt && payload.new?.updated_at &&
+        new Date(payload.new.updated_at).getTime() === new Date(lastSavedAt).getTime()) {
+        return;
+      }
+      loadRecord(recordDate.value);
     })
-    .subscribe();
+    .subscribe((status) => {
+      if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+        // 订阅异常/掉线：稍后自动重连，保证两人记录持续同步
+        setTimeout(() => {
+          if (sharedUser && recordsChannel) subscribeRecords();
+        }, 3000);
+      }
+    });
 }
 
 async function initializeSharedAccess() {
@@ -416,10 +463,7 @@ async function initializeSharedAccess() {
       } else {
         sharedUser = null;
         activatingUserId = null;
-        if (recordsChannel) {
-          sharedClient.removeChannel(recordsChannel);
-          recordsChannel = null;
-        }
+        unsubscribeRecords();
         accountChip.hidden = true;
         authGate.hidden = false;
       }
@@ -803,9 +847,7 @@ function playTrack(index) {
   bgMusic.src = track.url;
   bgMusic.play().then(() => {
     musicButton.textContent = "Ⅱ";
-    rebuildMusicQueue().then(() => {
-      if (musicQueue.length) playTrack(0);
-    });
+    renderLocalMusicList();
   }).catch(() => {
     musicButton.textContent = "▶";
     showToast(`此浏览器无法播放「${track.name}」格式`, 3500);
@@ -818,7 +860,9 @@ bgMusic.addEventListener("ended", () => {
   playTrack((currentTrackIndex + 1) % musicQueue.length);
 });
 
-renderLocalMusicList();
+rebuildMusicQueue().then(() => {
+  if (musicQueue.length) playTrack(0);
+});
 
 musicLibraryToggle.addEventListener("click", () => {
   const isExpanded = musicLibraryToggle.getAttribute("aria-expanded") === "true";

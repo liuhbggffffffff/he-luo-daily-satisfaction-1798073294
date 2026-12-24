@@ -218,6 +218,12 @@
 
     <canvas id="confetti" aria-hidden="true"></canvas>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      // CDN 不可用时切换到备用镜像，保证两个人都能正常加载客户端
+      if (!window.supabase) {
+        document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\/script>');
+      }
+    </script>
     <script src="shared-config.js"></script>
     <script src="script.js"></script>
   </body>
