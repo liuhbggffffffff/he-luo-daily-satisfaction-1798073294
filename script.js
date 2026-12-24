@@ -35,7 +35,6 @@ let recordsChannel = null;
 let activatingUserId = null;
 let recordLoadSequence = 0;
 let lastSavedAt = null;
-const EDITABLE_FIELDS = [satisfactionReason, satisfactionRange];
 const dailyScenes = [
   { caption: "今天的相处时光" },
   { caption: "一起分享平凡日常" },
@@ -120,6 +119,7 @@ const recordDate = document.querySelector("#recordDate");
 const satisfactionRange = document.querySelector("#satisfactionRange");
 const editableScore = document.querySelector("#editableScore");
 const satisfactionReason = document.querySelector("#satisfactionReason");
+const EDITABLE_FIELDS = [satisfactionReason, satisfactionRange];
 const reasonCount = document.querySelector("#reasonCount");
 const ringValue = document.querySelector(".ring-value");
 const ratingRow = document.querySelector("#ratingRow");
