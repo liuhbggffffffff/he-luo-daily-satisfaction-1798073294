@@ -240,8 +240,8 @@ body {
 h1 {
   margin: 0;
   font-family: "Noto Serif SC", "Microsoft YaHei", serif;
-  font-size: clamp(52px, 6vw, 82px);
-  line-height: 1.08;
+  font-size: clamp(60px, 6.8vw, 92px);
+  line-height: 1.06;
   letter-spacing: -.055em;
 }
 
@@ -1118,4 +1118,110 @@ h1 em::after {
 
 @media (prefers-reduced-motion: reduce) {
   .ws-animal, .ws-deco { animation-duration: .01ms; animation-iteration-count: 1; }
+}
+
+/* ===== 抽奖转盘彩蛋 ===== */
+.wheel-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(31, 41, 64, .30);
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(2px);
+}
+.wheel-mask[hidden] { display: none; }
+.wheel-dialog {
+  position: relative;
+  width: 560px;
+  max-width: 92vw;
+  background: var(--paper);
+  border-radius: 28px;
+  padding: 30px 30px 26px;
+  box-shadow: 0 30px 80px rgba(31, 41, 64, .28);
+  text-align: center;
+}
+.wheel-dialog h2 {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 700;
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+.wheel-dialog .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+.wheel-wrap { position: relative; width: 380px; height: 380px; margin: 0 auto; }
+.wheel-pointer {
+  position: absolute;
+  top: -6px; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0; z-index: 5;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 26px solid var(--ink);
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .25));
+}
+.wheel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from -90deg,
+    #ef8e78 0deg 60deg, #f5ddd4 60deg 120deg, #f3c95d 120deg 180deg,
+    #7187a6 180deg 240deg, #ef8e78 240deg 300deg, #f5ddd4 300deg 360deg
+  );
+  border: 10px solid #fff;
+  box-shadow: 0 14px 34px rgba(31, 41, 64, .22);
+  transition: transform 6s cubic-bezier(.15, .9, .25, 1);
+}
+.wheel .slice { position: absolute; inset: 0; }
+.wheel .tag {
+  position: absolute;
+  top: 20px; left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  text-align: center;
+}
+.wheel .tag .emoji { font-size: 30px; display: block; margin-bottom: 6px; }
+.wheel .tag .name { font-size: 15px; font-weight: 700; color: var(--ink); }
+.wheel .hub {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 92px; height: 92px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background: var(--ink);
+  color: #fff;
+  font: 700 16px "Nunito", "Microsoft YaHei", sans-serif;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 4;
+  box-shadow: 0 8px 20px rgba(31, 41, 64, .3);
+}
+.wheel .hub:disabled { opacity: .7; cursor: default; }
+.wheel-result { margin-top: 18px; min-height: 30px; font-size: 17px; font-weight: 700; color: var(--coral); }
+.wheel-close {
+  position: absolute;
+  top: 16px; right: 18px;
+  border: 0; background: none;
+  font-size: 22px; color: var(--muted);
+  cursor: pointer; line-height: 1;
+}
+.again-btn {
+  margin-top: 10px;
+  border: 0;
+  background: var(--pink);
+  color: var(--ink);
+  padding: 10px 22px;
+  border-radius: 999px;
+  font: 700 14px "Nunito", "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .wheel-dialog { padding: 24px 18px 20px; }
+  .wheel-wrap { width: 300px; height: 300px; }
+  .wheel .tag .emoji { font-size: 24px; }
+  .wheel .tag .name { font-size: 13px; }
+  .wheel .hub { width: 76px; height: 76px; font-size: 14px; }
 }
