@@ -1047,3 +1047,73 @@ h1 em::after {
   .score-editor { min-height: 130px; }
   .reason-editor { min-height: 160px; }
 }
+
+/* ===== 开场：黑屏加载 → 黄色动物欢迎页 ===== */
+.welcome-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  background: #0d0d10;
+  transition: opacity .5s ease;
+}
+.welcome-splash.done { opacity: 0; pointer-events: none; }
+.ws-screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; }
+.ws-screen[hidden] { display: none; }
+
+.ws-loader { background: #0d0d10; color: #fff; }
+.ws-count { font-family: "Nunito", "Microsoft YaHei", sans-serif; font-weight: 800; font-size: 88px; line-height: 1; color: var(--yellow); }
+.ws-count span { font-size: 26px; color: rgba(255,255,255,.4); margin-left: 6px; }
+.ws-tip { font-size: 13px; color: rgba(255,255,255,.55); }
+.ws-bar { width: 200px; height: 6px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
+.ws-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--yellow), var(--coral)); transition: width .12s linear; }
+
+.ws-welcome {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255,255,255,.35), transparent 9rem),
+    radial-gradient(circle at 86% 82%, rgba(239,142,120,.25), transparent 10rem),
+    linear-gradient(160deg, #f8dc7e 0%, var(--yellow) 60%, #eebf4d 100%);
+  gap: 16px;
+}
+.ws-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .18em; color: rgba(31,41,64,.6); }
+.ws-title { font-family: "Noto Serif SC", serif; font-weight: 700; font-size: 30px; line-height: 1.5; color: var(--ink); }
+.ws-title em { font-style: normal; color: var(--coral); }
+
+.ws-animals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 6px; }
+.ws-animal {
+  width: 74px; height: 74px; border-radius: 24px; background: rgba(255,253,247,.9);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  box-shadow: 0 10px 20px rgba(31,41,64,.14);
+  animation: ws-hop 1.7s ease-in-out infinite;
+}
+.ws-animal:nth-child(2n) { animation-delay: .25s; }
+.ws-animal:nth-child(3n) { animation-delay: .5s; }
+.ws-animal:nth-child(4n) { animation-delay: .75s; }
+.ws-animal.pink { background: #fdeee9; }
+.ws-animal.blue { background: #e9eef6; }
+.ws-animal.yellow { background: #fdf3d6; }
+.ws-face { font-size: 34px; line-height: 1; }
+.ws-animal > span:last-child { font-size: 11px; font-weight: 700; color: var(--muted); }
+
+.ws-deco { position: absolute; font-size: 17px; opacity: .75; animation: ws-twinkle 1.6s ease-in-out infinite; }
+
+@keyframes ws-hop {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-13px) rotate(6deg); }
+}
+@keyframes ws-twinkle {
+  0%, 100% { transform: scale(1); opacity: .55; }
+  50% { transform: scale(1.25); opacity: .9; }
+}
+
+@media (max-width: 600px) {
+  .ws-count { font-size: 70px; }
+  .ws-title { font-size: 25px; }
+  .ws-animals { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .ws-animal { width: 66px; height: 66px; border-radius: 20px; }
+  .ws-face { font-size: 29px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-animal, .ws-deco { animation-duration: .01ms; animation-iteration-count: 1; }
+}
