@@ -142,6 +142,24 @@ body {
 .local-music-list button:hover, .local-music-list button.active { background: #f3dfd5; }
 .local-music-list button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .local-music-list button b { flex: 0 0 auto; margin-left: 8px; color: var(--coral); font-size: 10px; }
+.music-track-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 8px;
+}
+.music-track-row .music-track-play {
+  min-width: 0;
+  flex: 1;
+}
+.music-track-row .music-track-delete {
+  width: auto;
+  flex: 0 0 auto;
+  padding: 7px 6px;
+  color: var(--coral);
+  font-size: 10px;
+  white-space: nowrap;
+}
 .music-menu-divider { height: 1px; margin: 6px 4px; background: rgba(31,41,64,.1); }
 .music-menu a {
   display: flex;

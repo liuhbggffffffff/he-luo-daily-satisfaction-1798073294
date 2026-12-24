@@ -128,11 +128,74 @@ const musicLibraryToggle = document.querySelector("#musicLibraryToggle");
 const musicMenu = document.querySelector("#musicMenu");
 const localMusicList = document.querySelector("#localMusicList");
 const bundledMusicTracks = [
-  { name: "今天你要嫁给我 - 蔡依林", url: "assets/today-marry-me.mp3", bundled: true },
-  { name: "最好的我", url: "assets/the-best-of-me.mp3", bundled: true }
+  { id: "the-best-of-me", name: "最好的我", url: "assets/the-best-of-me.mp3", bundled: true }
 ];
-let musicQueue = [...bundledMusicTracks];
+let uploadedMusicTracks = [];
+let musicQueue = [];
 let currentTrackIndex = -1;
+
+function openMusicDatabase() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("daily-satisfaction-music", 1);
+    request.onupgradeneeded = () => {
+      const database = request.result;
+      if (!database.objectStoreNames.contains("tracks")) {
+        database.createObjectStore("tracks", { keyPath: "id" });
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function getStoredMusicTracks() {
+  try {
+    const database = await openMusicDatabase();
+    return await new Promise((resolve, reject) => {
+      const transaction = database.transaction("tracks", "readonly");
+      const request = transaction.objectStore("tracks").getAll();
+      request.onsuccess = () => resolve(request.result || []);
+      request.onerror = () => reject(request.error);
+    });
+  } catch {
+    return [];
+  }
+}
+
+async function storeMusicTrack(track) {
+  const database = await openMusicDatabase();
+  await new Promise((resolve, reject) => {
+    const transaction = database.transaction("tracks", "readwrite");
+    transaction.objectStore("tracks").put(track);
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error);
+  });
+}
+
+async function removeStoredMusicTrack(id) {
+  const database = await openMusicDatabase();
+  await new Promise((resolve, reject) => {
+    const transaction = database.transaction("tracks", "readwrite");
+    transaction.objectStore("tracks").delete(id);
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error);
+  });
+}
+
+function getDisabledBundledMusicIds() {
+  try {
+    return JSON.parse(localStorage.getItem("disabledBundledMusicIds") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function setBundledMusicDisabled(id, disabled) {
+  const disabledIds = new Set(getDisabledBundledMusicIds());
+  if (disabled) disabledIds.add(id);
+  else disabledIds.delete(id);
+  localStorage.setItem("disabledBundledMusicIds", JSON.stringify([...disabledIds]));
+}
 
 const todayKey = () => {
   const now = new Date();
@@ -617,40 +680,32 @@ document.querySelector("#dateButton").addEventListener("click", () => {
   recordDate.showPicker?.();
 });
 
-musicFile.addEventListener("change", () => {
+musicFile.addEventListener("change", async () => {
   const selectedFiles = Array.from(musicFile.files || []);
   if (!selectedFiles.length) return;
   const unsupportedFiles = selectedFiles.filter((file) => file.name.toLowerCase().endsWith(".ncm"));
   const playableFiles = selectedFiles.filter((file) => !file.name.toLowerCase().endsWith(".ncm"));
-  bgMusic.pause();
-  bgMusic.removeAttribute("src");
-  bgMusic.load();
-  musicButton.textContent = "▶";
-  musicQueue.filter((track) => track.objectUrl).forEach((track) => URL.revokeObjectURL(track.url));
-  musicQueue = [...bundledMusicTracks, ...playableFiles.map((file) => ({
-    name: file.name,
-    url: URL.createObjectURL(file),
-    objectUrl: true
-  }))];
-  currentTrackIndex = playableFiles.length ? bundledMusicTracks.length : -1;
-  renderLocalMusicList();
+  let savedCount = 0;
+  for (const file of playableFiles) {
+    await storeMusicTrack({
+      id: `${Date.now()}-${crypto.randomUUID?.() || Math.random().toString(36).slice(2)}`,
+      name: file.name,
+      blob: file
+    });
+    savedCount += 1;
+  }
+  await rebuildMusicQueue();
 
-  if (currentTrackIndex >= 0) {
-    playTrack(currentTrackIndex);
-    musicMenu.hidden = false;
-    musicLibraryToggle.setAttribute("aria-expanded", "true");
-  } else {
-    bgMusic.pause();
-    bgMusic.removeAttribute("src");
-    bgMusic.load();
-    musicButton.textContent = "▶";
+  if (savedCount) {
+    const lastAddedIndex = musicQueue.findIndex((track) => track.name === playableFiles[playableFiles.length - 1].name);
+    if (lastAddedIndex >= 0) playTrack(lastAddedIndex);
   }
 
   const skippedText = unsupportedFiles.length
     ? `；${unsupportedFiles.length} 个 .ncm 加密文件无法直接播放`
     : "";
-  showToast(playableFiles.length
-    ? `已添加 ${playableFiles.length} 首本地歌曲${skippedText}`
+  showToast(savedCount
+    ? `已永久保存 ${savedCount} 首歌曲${skippedText}`
     : `没有可直接播放的音频文件${skippedText}`);
 });
 
@@ -677,23 +732,68 @@ function renderLocalMusicList() {
   localMusicList.replaceChildren();
   if (!musicQueue.length) {
     const emptyState = document.createElement("span");
-    emptyState.textContent = "点左侧 ♪ 添加歌曲";
+    emptyState.textContent = "点左侧 ♪ 添加歌曲，永久保存";
     localMusicList.append(emptyState);
     return;
   }
 
   musicQueue.forEach((track, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.classList.toggle("active", index === currentTrackIndex);
+    const row = document.createElement("div");
+    row.className = "music-track-row";
+    const playButton = document.createElement("button");
+    playButton.type = "button";
+    playButton.className = "music-track-play";
+    playButton.classList.toggle("active", index === currentTrackIndex);
     const title = document.createElement("span");
     title.textContent = track.name;
     const status = document.createElement("b");
     status.textContent = index === currentTrackIndex && !bgMusic.paused ? "播放中" : "▶";
-    button.append(title, status);
-    button.addEventListener("click", () => playTrack(index));
-    localMusicList.append(button);
+    playButton.append(title, status);
+    playButton.addEventListener("click", () => playTrack(index));
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "music-track-delete";
+    deleteButton.textContent = "删除";
+    deleteButton.setAttribute("aria-label", `删除 ${track.name}`);
+    deleteButton.addEventListener("click", () => deleteMusicTrack(track));
+    row.append(playButton, deleteButton);
+    localMusicList.append(row);
   });
+}
+
+async function rebuildMusicQueue() {
+  uploadedMusicTracks = await getStoredMusicTracks();
+  const disabledIds = new Set(getDisabledBundledMusicIds());
+  const activeBundledTracks = bundledMusicTracks.filter((track) => !disabledIds.has(track.id));
+  const reusableUploadedTracks = uploadedMusicTracks.map((track) => ({
+    id: track.id,
+    name: track.name,
+    url: URL.createObjectURL(track.blob),
+    objectUrl: true,
+    bundled: false
+  }));
+  musicQueue.filter((track) => track.objectUrl).forEach((track) => URL.revokeObjectURL(track.url));
+  musicQueue = [...activeBundledTracks, ...reusableUploadedTracks];
+  if (currentTrackIndex >= musicQueue.length) currentTrackIndex = -1;
+  renderLocalMusicList();
+}
+
+async function deleteMusicTrack(track) {
+  if (track.bundled) {
+    setBundledMusicDisabled(track.id, true);
+  } else {
+    await removeStoredMusicTrack(track.id);
+  }
+  if (currentTrackIndex >= 0 && musicQueue[currentTrackIndex]?.id === track.id) {
+    bgMusic.pause();
+    bgMusic.removeAttribute("src");
+    bgMusic.load();
+    musicButton.textContent = "▶";
+    currentTrackIndex = -1;
+  }
+  await rebuildMusicQueue();
+  showToast(`已删除「${track.name}」`, 2500);
 }
 
 function playTrack(index) {
@@ -703,7 +803,9 @@ function playTrack(index) {
   bgMusic.src = track.url;
   bgMusic.play().then(() => {
     musicButton.textContent = "Ⅱ";
-    renderLocalMusicList();
+    rebuildMusicQueue().then(() => {
+      if (musicQueue.length) playTrack(0);
+    });
   }).catch(() => {
     musicButton.textContent = "▶";
     showToast(`此浏览器无法播放「${track.name}」格式`, 3500);
