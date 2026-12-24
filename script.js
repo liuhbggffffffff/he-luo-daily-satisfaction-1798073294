@@ -132,7 +132,11 @@ const musicMenu = document.querySelector("#musicMenu");
 const localMusicList = document.querySelector("#localMusicList");
 const bundledMusicTracks = [
   { id: "the-best-of-me", name: "最好的我", url: "assets/the-best-of-me.mp3", bundled: true },
-  { id: "special-person", name: "特别的人 - 方大同", url: "assets/special-person.mp3", bundled: true }
+  { id: "special-person", name: "特别的人 - 方大同", url: "assets/special-person.mp3", bundled: true },
+  { id: "marry-you", name: "今天你要嫁给我 - 蔡依林/陶喆", url: "assets/marry-you.mp3", bundled: true },
+  { id: "mai-en-li", name: "麦恩莉 - 方大同", url: "assets/mai-en-li.mp3", bundled: true },
+  { id: "love-me-or-him", name: "爱我还是他 - 陶喆", url: "assets/love-me-or-him.mp3", bundled: true },
+  { id: "love-song", name: "Love Song - 方大同", url: "assets/love-song.mp3", bundled: true }
 ];
 let uploadedMusicTracks = [];
 let musicQueue = [];
