@@ -131,7 +131,8 @@ const musicLibraryToggle = document.querySelector("#musicLibraryToggle");
 const musicMenu = document.querySelector("#musicMenu");
 const localMusicList = document.querySelector("#localMusicList");
 const bundledMusicTracks = [
-  { id: "the-best-of-me", name: "最好的我", url: "assets/the-best-of-me.mp3", bundled: true }
+  { id: "the-best-of-me", name: "最好的我", url: "assets/the-best-of-me.mp3", bundled: true },
+  { id: "special-person", name: "特别的人 - 方大同", url: "assets/special-person.mp3", bundled: true }
 ];
 let uploadedMusicTracks = [];
 let musicQueue = [];
