@@ -206,11 +206,13 @@
         <div class="auth-mark">H<span>×</span>L</div>
         <p class="eyebrow">PRIVATE SPACE · JUST FOR TWO</p>
         <h1 id="authTitle">只属于你们两个人</h1>
-        <p>输入已受邀的邮箱，我们会发送一次性登录链接。登录后，双方可以查看同一份每日记录。</p>
+        <p>输入已受邀的邮箱和密码登录。登录后，双方可以查看同一份每日记录。</p>
         <form id="loginForm">
           <label for="loginEmail">受邀邮箱</label>
           <input id="loginEmail" type="email" autocomplete="email" required placeholder="name@example.com" />
-          <button type="submit" id="loginButton">发送登录链接</button>
+          <label for="loginPassword">密码</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="请输入密码" />
+          <button type="submit" id="loginButton">登录</button>
         </form>
         <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
       </section>
