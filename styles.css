@@ -238,21 +238,21 @@ body {
   z-index: 1;
 }
 .hero-sticker--dino {
-  width: 96px;
-  left: 0;
-  bottom: 6%;
+  width: 84px;
+  left: -30px;
+  bottom: 4%;
   transform: rotate(-8deg);
 }
 .hero-sticker--umaru {
-  height: 200px;
-  right: 0;
-  top: 20%;
+  height: 176px;
+  right: -26px;
+  top: 16%;
   transform: rotate(5deg);
 }
 .hero-sticker--face {
-  width: 92px;
-  right: 26%;
-  top: 4%;
+  width: 78px;
+  right: 34%;
+  top: 2%;
   transform: rotate(8deg);
 }
 
