@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght:wght@500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=5" />
   </head>
   <body>
     <div class="welcome-splash" id="welcomeSplash" aria-label="开场欢迎">
@@ -213,6 +213,21 @@
       </section>
     </main>
 
+    <div class="wheel-mask" id="wheelMask" hidden>
+      <div class="wheel-dialog" role="dialog" aria-label="今日幸运抽奖">
+        <button class="wheel-close" id="wheelClose" type="button" aria-label="关闭">×</button>
+        <h2>今日幸运抽奖</h2>
+        <p class="sub">点一下中间按钮，看看今天抽中什么小惊喜</p>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <div class="wheel" id="wheel"></div>
+          <button class="hub" id="hub" type="button">开始</button>
+        </div>
+        <div class="wheel-result" id="wheelResult">准备好了吗？</div>
+        <button class="again-btn" id="againBtn" type="button" hidden>再来一次</button>
+      </div>
+    </div>
+
     <div class="toast" id="toast" role="status" aria-live="polite">
       <span>今日惊喜已送达：何女士专属的开心一下！</span>
       <button type="button" id="closeToast" aria-label="关闭提示">×</button>
@@ -253,6 +268,6 @@
       }
     </script>
     <script src="shared-config.js?v=2"></script>
-    <script src="script.js?v=6"></script>
+    <script src="script.js?v=7"></script>
   </body>
 </html>
