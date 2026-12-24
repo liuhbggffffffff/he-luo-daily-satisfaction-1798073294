@@ -478,6 +478,40 @@ async function initializeSharedAccess() {
   if (data.session?.user) await activateSharedSession(data.session.user);
 }
 
+// ===== 开场欢迎：黑屏 0→100 加载 → 黄色动物欢迎页 → 自动进入 =====
+(function playWelcomeSplash() {
+  const splash = document.querySelector("#welcomeSplash");
+  if (!splash) return;
+  const loader = document.querySelector("#wsLoader");
+  const welcome = document.querySelector("#wsWelcome");
+  const countEl = document.querySelector("#wsCount");
+  const barEl = document.querySelector("#wsBar");
+  if (!loader || !welcome || !countEl || !barEl) return;
+
+  const TOTAL = 100;
+  const LOAD_DURATION = 1400; // 进度 0→100 的时长（毫秒）
+  const STAY_DURATION = 2000; // 欢迎页停留时长（毫秒）
+  const startedAt = Date.now();
+
+  const tick = () => {
+    const ratio = Math.min(1, (Date.now() - startedAt) / LOAD_DURATION);
+    const value = Math.round(ratio * TOTAL);
+    countEl.textContent = value;
+    barEl.style.width = `${value}%`;
+    if (ratio < 1) {
+      requestAnimationFrame(tick);
+      return;
+    }
+    loader.hidden = true;
+    welcome.hidden = false;
+    setTimeout(() => {
+      splash.classList.add("done");
+      setTimeout(() => splash.remove(), 520);
+    }, STAY_DURATION);
+  };
+  requestAnimationFrame(tick);
+})();
+
 initializeSharedAccess();
 scheduleDayRollover();
 
