@@ -10,6 +10,7 @@ const accountEmail = document.querySelector("#accountEmail");
 const authGate = document.querySelector("#authGate");
 const loginForm = document.querySelector("#loginForm");
 const loginEmail = document.querySelector("#loginEmail");
+const loginPassword = document.querySelector("#loginPassword");
 const loginButton = document.querySelector("#loginButton");
 const authStatus = document.querySelector("#authStatus");
 const sceneCaption = document.querySelector("#sceneCaption");
@@ -361,19 +362,18 @@ loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!sharedClient) return;
 
+  const email = loginEmail.value.trim();
+  const password = loginPassword.value;
   loginButton.disabled = true;
-  authStatus.textContent = "正在发送登录链接…";
-  const { error } = await sharedClient.auth.signInWithOtp({
-    email: loginEmail.value.trim(),
-    options: {
-      shouldCreateUser: false,
-      emailRedirectTo: window.location.href.split("#")[0]
-    }
-  });
+  authStatus.textContent = "正在登录…";
+  const { error } = await sharedClient.auth.signInWithPassword({ email, password });
   loginButton.disabled = false;
-  authStatus.textContent = error
-    ? `发送失败：${error.message}`
-    : "登录链接已发送，请查看邮箱。";
+  if (error) {
+    authStatus.textContent = `登录失败：${error.message}`;
+  } else {
+    authStatus.textContent = "";
+    loginPassword.value = "";
+  }
 });
 
 document.querySelector("#signOutButton").addEventListener("click", async () => {
