@@ -478,7 +478,7 @@ async function initializeSharedAccess() {
   if (data.session?.user) await activateSharedSession(data.session.user);
 }
 
-// ===== 开场欢迎：黑屏 0→100 加载 → 黄色动物欢迎页 → 自动进入 =====
+// ===== 开场欢迎：黑屏 0→100 加载 → 黄色动物欢迎页 → 点击任意处进入 =====
 (function playWelcomeSplash() {
   const splash = document.querySelector("#welcomeSplash");
   if (!splash) return;
@@ -490,8 +490,15 @@ async function initializeSharedAccess() {
 
   const TOTAL = 100;
   const LOAD_DURATION = 1400; // 进度 0→100 的时长（毫秒）
-  const STAY_DURATION = 2000; // 欢迎页停留时长（毫秒）
   const startedAt = Date.now();
+  let entered = false;
+
+  const enter = () => {
+    if (entered) return;
+    entered = true;
+    splash.classList.add("done");
+    setTimeout(() => splash.remove(), 520);
+  };
 
   const tick = () => {
     const ratio = Math.min(1, (Date.now() - startedAt) / LOAD_DURATION);
@@ -504,10 +511,9 @@ async function initializeSharedAccess() {
     }
     loader.hidden = true;
     welcome.hidden = false;
-    setTimeout(() => {
-      splash.classList.add("done");
-      setTimeout(() => splash.remove(), 520);
-    }, STAY_DURATION);
+    // 等待用户点击（或触摸）任意处后再进入主界面
+    splash.addEventListener("click", enter);
+    splash.addEventListener("touchstart", enter, { passive: true });
   };
   requestAnimationFrame(tick);
 })();
